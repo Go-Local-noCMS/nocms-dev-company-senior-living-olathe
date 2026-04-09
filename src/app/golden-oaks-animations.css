@@ -1,0 +1,25 @@
+/* Golden Oaks — extended design tokens + custom keyframes
+   Imported by root layout alongside globals.css */
+
+@theme {
+  /* Extended palette tokens not in the base overlay */
+  --color-primary-dark: #3E5A3D;
+  --color-primary-light: #DDE8DC;
+  --color-secondary-dark: #8E4A33;
+  --color-secondary-light: #F2DDD4;
+  --color-accent-light: #F5E6C8;
+  --color-warm-brown: #6B4D3A;
+  --color-rich-brown: #4A3228;
+  --color-sand: #E8DCC8;
+}
+
+@keyframes shelf-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes crisis-pulse {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}

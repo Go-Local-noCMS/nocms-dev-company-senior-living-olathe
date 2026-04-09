@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Independent Living | Golden Grove Senior Living",
-  description: "Vibrant, maintenance-free senior living with resort-style amenities, chef-prepared dining, and active social programming. Discover independent living at Golden Grove.",
+  title: "Independent Living | Golden Oaks Senior Living",
+  description: "Active, maintenance-free senior living with chef-prepared dining, fitness programs, and vibrant social life at Golden Oaks.",
   openGraph: {
     title: "Independent Living",
-    description: "Vibrant, maintenance-free senior living with resort-style amenities, chef-prepared dining, and active social programming. Discover independent living at Golden Grove.",
+    description: "Active, maintenance-free senior living with chef-prepared dining, fitness programs, and vibrant social life at Golden Oaks.",
   },
 };
 

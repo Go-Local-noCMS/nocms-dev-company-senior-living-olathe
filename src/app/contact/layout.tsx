@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Schedule a Tour | Golden Grove Senior Living",
-  description: "Experience Golden Grove in person. Schedule a tour of our senior living communities. Tours available 7 days a week.",
+  title: "Contact Us | Golden Oaks Senior Living",
+  description: "Get in touch with Golden Oaks Senior Living. We are here to answer your questions and help you plan your next steps.",
   openGraph: {
-    title: "Schedule a Tour",
-    description: "Experience Golden Grove in person. Schedule a tour of our senior living communities. Tours available 7 days a week.",
+    title: "Contact Us",
+    description: "Get in touch with Golden Oaks Senior Living. We are here to answer your questions and help you plan your next steps.",
   },
 };
 

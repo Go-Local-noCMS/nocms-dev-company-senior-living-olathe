@@ -1,110 +1,213 @@
-import { Hero } from "@/components/Hero";
+import type { Metadata } from "next";
 import { CTABanner } from "@/components/CTABanner";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { GoldenDivider } from "@/components/GoldenDivider";
-import { GrovePattern } from "@/components/GrovePattern";
-import { MotionWrapper } from "@/components/MotionWrapper";
-import { Check, ArrowRight } from "lucide-react";
+import { OaksDivider } from "@/components/OaksDivider";
+import { LeafVinePattern } from "@/components/LeafVinePattern";
+import { ShieldCheck, Music, Palette, Brain, Heart, Users, BookOpen, Star, ArrowRight, Check } from "lucide-react";
 
-const features = [{"title":"Specialized Programs","desc":"Montessori methods, music therapy, art therapy, and sensory activities to engage and comfort."},{"title":"Secure Neighborhoods","desc":"Intuitive wayfinding, memory boxes, and safe outdoor spaces that reduce anxiety."},{"title":"Trained Care Partners","desc":"Extensive dementia training including validation therapy and person-centered approaches."},{"title":"Structured Routines","desc":"Consistent daily routines that comfort while allowing flexibility for individual rhythms."},{"title":"Family Support","desc":"Monthly support groups, educational workshops, and guidance for meaningful visits."},{"title":"Clinical Oversight","desc":"Neurologist partnerships, cognitive assessments, and medication management by professionals."}];
+export const metadata: Metadata = {
+  title: "Memory Care | Golden Oaks Senior Living",
+  description: "Specialized Alzheimer's and dementia care in a secure, nurturing environment with evidence-based programs at Golden Oaks.",
+};
 
 export default function MemoryCarePage() {
   return (
     <main id="main-content">
-      <Hero
-        headline="Compassionate\nMemory Support"
-        subheadline="Specialized care in secure, thoughtfully designed neighborhoods for residents living with Alzheimer's and other forms of dementia."
-        badge="Evidence-based programs"
-        compact={true}
-        showSearch={false}
-        ctaText="Schedule a Tour"
-        ctaHref="/contact"
-        secondaryCtaText="Find a Community"
-        secondaryCtaHref="/communities"
-      />
-
-      {/* Features — alternating two-column layout instead of uniform grid */}
-      <section className="bg-background py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <MotionWrapper entrance="fade-up" className="mb-16 max-w-2xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 max-w-[40px] bg-accent" />
-              <span className="text-xs font-semibold text-primary tracking-[0.2em] uppercase">What We Offer</span>
-            </div>
-            <h2 className="font-heading text-4xl sm:text-5xl font-bold text-text tracking-tight" style={{ textWrap: "balance" } as React.CSSProperties}>
-              Memory Care at Golden Grove
-            </h2>
-          </MotionWrapper>
-
-          <div className="space-y-6">
-            {features.map((feature: { title: string; desc: string }, i: number) => (
-              <MotionWrapper key={feature.title} entrance={i % 2 === 0 ? "slide-left" : "slide-right"} delay={i * 0.06}>
-                <div className={`flex flex-col sm:flex-row items-start gap-6 p-6 sm:p-8 rounded-2xl border border-text/5 transition-colors duration-200 hover:bg-surface/50 ${
-                  i % 2 === 0 ? "" : "sm:flex-row-reverse sm:text-right"
-                }`}>
-                  <div className={`h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0`}>
-                    <Check className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-text mb-2">{feature.title}</h3>
-                    <p className="text-text/70 leading-relaxed font-body">{feature.desc}</p>
-                  </div>
-                </div>
-              </MotionWrapper>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <GoldenDivider />
-
-      {/* Journey steps — horizontal timeline instead of vertical cards */}
-      <section className="bg-surface py-24 lg:py-32 relative overflow-hidden">
-        <GrovePattern opacity={0.03} />
-        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <MotionWrapper entrance="fade-up" className="text-center mb-16">
-            <h2 className="font-heading text-4xl font-bold text-text tracking-tight">
-              Your Journey Starts Here
-            </h2>
-          </MotionWrapper>
-
-          <div className="relative">
-            {/* Connecting line */}
-            <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" aria-hidden="true" />
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-              {[
-                { step: "01", title: "Schedule a Tour", desc: "Visit a community and experience the warmth firsthand." },
-                { step: "02", title: "Personal Assessment", desc: "Our team creates a plan tailored to unique needs." },
-                { step: "03", title: "Welcome Home", desc: "We handle every detail so you can focus on settling in." },
-              ].map((item, i) => (
-                <MotionWrapper key={item.step} entrance="fade-up" delay={i * 0.15}>
-                  <div className="text-center relative">
-                    <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-background border-2 border-accent/30 text-accent font-heading text-lg font-bold mb-4 shadow-sm">
-                      {item.step}
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-text mb-2">{item.title}</h3>
-                    <p className="text-sm text-text/65 leading-relaxed font-body max-w-xs mx-auto">{item.desc}</p>
-                  </div>
-                </MotionWrapper>
-              ))}
-            </div>
-          </div>
-
-          <div className="text-center mt-16">
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-primary text-background font-semibold px-8 py-4 rounded-xl text-lg shadow-lg shadow-primary/15 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 transition-[transform,box-shadow,color,opacity,gap] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              Get Started Today
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+      {/* Hero */}
+      <section className="relative bg-warm-brown py-24 lg:py-32 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage: "url(https://images.unsplash.com/photo-1517483000871-1dbf64a6e1c6?w=1600&q=80)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-center gap-2 bg-accent/20 text-accent-light font-semibold text-xs tracking-[0.15em] uppercase px-4 py-2 rounded-full mb-6">
+            <Brain className="h-4 w-4" aria-hidden="true" />
+            Specialized Care
+          </span>
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6">
+            Memory Care
+          </h1>
+          <p className="text-lg text-white/80 leading-relaxed max-w-2xl mx-auto mb-8">
+            Expert Alzheimer&apos;s and dementia care in a secure, nurturing environment with structured activities, evidence-based programming, and compassionate staff trained in person-centered approaches.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/schedule-tour" className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-8 py-4 rounded-md text-lg hover:bg-accent/90 transition-colors shadow-lg">
+              Schedule a Tour <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
+            <a href="/contact" className="inline-flex items-center gap-2 border-2 border-white/40 text-white font-semibold px-8 py-4 rounded-md text-lg hover:bg-white hover:text-warm-brown transition-all">
+              Speak to a Specialist
             </a>
           </div>
         </div>
       </section>
 
-      <TestimonialsSection />
-      <CTABanner variant="accent" />
+      {/* Secure Environment */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <span className="inline-block text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-3">Safe & Secure</span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-text tracking-tight mb-6">
+                A Purpose-Designed Environment
+              </h2>
+              <p className="text-text/70 leading-relaxed mb-6">
+                Our Memory Care neighborhood is thoughtfully designed to reduce anxiety and promote orientation. Every detail &mdash; from the color-coded wayfinding to the secured outdoor gardens &mdash; is created with your loved one&apos;s safety and comfort in mind.
+              </p>
+              <ul className="space-y-3 mb-6">
+                {[
+                  "Secured entries and exits with discreet monitoring",
+                  "Color-coded wayfinding and memory cues throughout",
+                  "Enclosed therapeutic gardens for safe outdoor time",
+                  "Calming, home-like interior design to reduce confusion",
+                  "Small neighborhood model for familiar, intimate settings",
+                  "24/7 trained memory care staff with enhanced ratios",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-text/75 text-sm">
+                    <div className="h-5 w-5 rounded-full bg-accent-light flex items-center justify-center shrink-0">
+                      <Check className="h-3 w-3 text-accent" strokeWidth={3} aria-hidden="true" />
+                    </div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-md overflow-hidden shadow-xl aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1517483000871-1dbf64a6e1c6?w=800&q=80"
+                alt="Secure, calming memory care environment at Golden Oaks"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                width={800}
+                height={600}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <OaksDivider />
+
+      {/* Evidence-Based Programming */}
+      <section className="relative bg-surface py-20 lg:py-28 overflow-hidden">
+        <LeafVinePattern opacity={0.05} />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-text text-center tracking-tight mb-4">
+            Evidence-Based Therapeutic Programs
+          </h2>
+          <p className="text-lg text-text/70 text-center max-w-2xl mx-auto leading-relaxed mb-16">
+            Our programming is grounded in research and designed to engage remaining abilities, reduce agitation, and promote moments of joy and connection.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { icon: Music, title: "Music Therapy", description: "Personalized playlists and group music sessions that tap into long-term memory and reduce anxiety." },
+              { icon: Palette, title: "Art Therapy", description: "Creative expression through painting, sculpting, and collage work adapted for all cognitive levels." },
+              { icon: Brain, title: "Cognitive Stimulation", description: "Structured activities designed to engage remaining abilities and slow cognitive decline." },
+              { icon: Heart, title: "Reminiscence Therapy", description: "Life story work using photos, objects, and conversation to connect residents with their identity." },
+            ].map((program) => (
+              <div key={program.title} className="bg-white rounded-md p-8 border border-text/5 hover:shadow-lg transition-shadow">
+                <div className="h-12 w-12 rounded-full bg-accent-light flex items-center justify-center mb-5">
+                  <program.icon className="h-6 w-6 text-accent" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <h3 className="font-heading text-lg font-bold text-text mb-3">{program.title}</h3>
+                <p className="text-sm text-text/65 leading-relaxed">{program.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Staff Training */}
+      <section className="bg-warm-brown py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            {[
+              { icon: ShieldCheck, value: "CDP Certified", label: "All memory care staff hold Certified Dementia Practitioner credentials from NCCDP" },
+              { icon: Users, value: "1:4 Ratio", label: "Enhanced staff-to-resident ratio for maximum personalized attention and safety" },
+              { icon: BookOpen, value: "80+ Hours", label: "Annual specialized training in dementia care, behavioral approaches, and compassionate communication" },
+            ].map((stat) => (
+              <div key={stat.label} className="p-8">
+                <div className="h-16 w-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                  <stat.icon className="h-8 w-8 text-sand" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <p className="font-heading text-3xl font-bold text-white mb-2">{stat.value}</p>
+                <p className="text-sm text-white/70 leading-relaxed">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Family Support */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 rounded-md overflow-hidden shadow-xl aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80"
+                alt="Family support group at Golden Oaks"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                width={800}
+                height={600}
+              />
+            </div>
+            <div className="order-1 lg:order-2">
+              <span className="inline-block text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-3">For Families</span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-text tracking-tight mb-6">
+                You Are Not Alone in This Journey
+              </h2>
+              <p className="text-text/70 leading-relaxed mb-6">
+                A dementia diagnosis affects the entire family. Golden Oaks provides comprehensive support resources to help you navigate this journey with confidence and peace of mind.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Monthly family support groups led by licensed social workers",
+                  "Educational workshops on dementia progression and care",
+                  "24/7 access to our care team for questions and concerns",
+                  "Regular care conferences with detailed progress updates",
+                  "Guidance connecting with local Alzheimer's Association resources",
+                  "Transition support to ease the move-in experience",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-text/75 text-sm">
+                    <div className="h-5 w-5 rounded-full bg-accent-light flex items-center justify-center shrink-0">
+                      <Check className="h-3 w-3 text-accent" strokeWidth={3} aria-hidden="true" />
+                    </div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial */}
+      <section className="bg-surface py-20 lg:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <div className="flex justify-center gap-1 mb-6">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="h-6 w-6 text-accent fill-accent" aria-hidden="true" />
+            ))}
+          </div>
+          <blockquote className="font-heading text-2xl sm:text-3xl text-text italic leading-relaxed mb-8">
+            &ldquo;The Memory Care team showed us extraordinary patience and compassion with my grandmother. They explained everything and involved us in every care decision along the way.&rdquo;
+          </blockquote>
+          <div className="flex items-center justify-center gap-3">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sarah Williams" className="h-14 w-14 rounded-full object-cover border-2 border-accent-light" loading="lazy" width={56} height={56} />
+            <div className="text-left">
+              <span className="block font-semibold text-text">Sarah Williams</span>
+              <span className="text-sm text-muted">Granddaughter of a resident</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CTABanner heading="Compassionate Memory Care" subheading="Let us show you our secure, therapeutic environment designed for your loved one. Schedule a personal tour today." />
     </main>
   );
 }

@@ -1,132 +1,170 @@
 "use client";
 
-import { useState } from "react";
-import { Hero } from "@/components/Hero";
-import { MotionWrapper } from "@/components/MotionWrapper";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { useState, useCallback } from "react";
+import { CrisisBand } from "@/components/CrisisBand";
+import { LeafVinePattern } from "@/components/LeafVinePattern";
+import { Phone, Mail, MapPin, Clock, ArrowRight, Send } from "lucide-react";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
+  const handleSubmit = useCallback((e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  }, []);
+
   return (
     <main id="main-content">
-      <Hero
-        headline="Schedule a Tour"
-        subheadline="Experience the Golden Grove difference in person. Our team will guide you through our community and answer every question."
-        badge="Tours available 7 days a week"
-        compact={true}
-        showSearch={false}
-        ctaText="Call Us Now"
-        ctaHref="tel:+18005550123"
-        secondaryCtaText="Our Communities"
-        secondaryCtaHref="/communities"
-      />
+      {/* Hero */}
+      <section className="relative bg-primary-dark py-24 lg:py-32 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage: "url(https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6">
+            We&apos;d Love to Hear From You
+          </h1>
+          <p className="text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
+            Whether you have a question, want to schedule a tour, or just need someone to talk to about your options &mdash; we are here and happy to help.
+          </p>
+        </div>
+      </section>
 
-      <section className="bg-background py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-            {/* Contact info — stacked vertically */}
-            <MotionWrapper entrance="slide-left" className="lg:col-span-2 space-y-8">
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="h-px flex-1 max-w-[40px] bg-accent" />
-                  <span className="text-xs font-semibold text-primary tracking-[0.2em] uppercase">Get in Touch</span>
+      {/* Contact Form + Info */}
+      <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
+        <LeafVinePattern opacity={0.04} />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
+            {/* Form */}
+            <div className="lg:col-span-3">
+              {submitted ? (
+                <div className="bg-primary-light rounded-md p-12 text-center">
+                  <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-6">
+                    <Send className="h-8 w-8 text-white" aria-hidden="true" />
+                  </div>
+                  <h2 className="font-heading text-2xl font-bold text-text mb-4">Message Sent!</h2>
+                  <p className="text-text/70 leading-relaxed max-w-md mx-auto">
+                    Thank you for reaching out. A member of our team will get back to you within 24 hours. In the meantime, feel free to call us directly.
+                  </p>
                 </div>
-                <h2 className="font-heading text-3xl font-bold text-text mb-4">We're Here to Help</h2>
-                <p className="text-text/70 leading-relaxed font-body">
-                  Choosing senior living is a significant decision. Our advisors listen, answer questions, and help you explore options without pressure.
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <h2 className="font-heading text-2xl font-bold text-text mb-2">Send Us a Message</h2>
+                  <p className="text-text/70 mb-6">Fill out the form below and our team will respond within one business day.</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="contact-name" className="block text-sm font-semibold text-text/80 mb-1.5">Your Name *</label>
+                      <input type="text" id="contact-name" required placeholder="First and last name" className="w-full px-4 py-3.5 border-[1.5px] border-text/15 rounded-md text-text bg-white placeholder:text-text/30 focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-light transition-colors font-body" />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className="block text-sm font-semibold text-text/80 mb-1.5">Email Address *</label>
+                      <input type="email" id="contact-email" required placeholder="you@example.com" className="w-full px-4 py-3.5 border-[1.5px] border-text/15 rounded-md text-text bg-white placeholder:text-text/30 focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-light transition-colors font-body" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-sm font-semibold text-text/80 mb-1.5">Phone Number</label>
+                    <input type="tel" id="contact-phone" placeholder="(555) 000-0000" className="w-full px-4 py-3.5 border-[1.5px] border-text/15 rounded-md text-text bg-white placeholder:text-text/30 focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-light transition-colors font-body" />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-interest" className="block text-sm font-semibold text-text/80 mb-1.5">I&apos;m Interested In</label>
+                    <select id="contact-interest" className="w-full px-4 py-3.5 border-[1.5px] border-text/15 rounded-md text-text bg-white focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-light transition-colors font-body">
+                      <option value="">Select an option...</option>
+                      <option value="independent">Independent Living</option>
+                      <option value="assisted">Assisted Living</option>
+                      <option value="memory">Memory Care</option>
+                      <option value="respite">Respite / Short-Term Care</option>
+                      <option value="tour">Scheduling a Tour</option>
+                      <option value="pricing">Pricing Information</option>
+                      <option value="general">General Question</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="block text-sm font-semibold text-text/80 mb-1.5">Message *</label>
+                    <textarea id="contact-message" required rows={5} placeholder="Tell us how we can help..." className="w-full px-4 py-3.5 border-[1.5px] border-text/15 rounded-md text-text bg-white placeholder:text-text/30 focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-primary-light transition-colors font-body resize-y" />
+                  </div>
+
+                  <button type="submit" className="w-full sm:w-auto bg-primary text-white font-semibold px-8 py-4 rounded-md text-lg hover:bg-primary-dark hover:-translate-y-0.5 transition-all shadow-lg shadow-primary/20">
+                    Send Message
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Contact Info */}
+            <div className="lg:col-span-2 space-y-8">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-text mb-4">Contact Information</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-text text-sm">Address</p>
+                      <p className="text-text/65 text-sm">4250 Parkside Drive<br />Oakville, CA 94501</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-text text-sm">Phone</p>
+                      <a href="tel:5551234567" className="text-primary text-sm hover:text-primary-dark transition-colors">(555) 123-4567</a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-text text-sm">Email</p>
+                      <a href="mailto:hello@goldenoaks.com" className="text-primary text-sm hover:text-primary-dark transition-colors">hello@goldenoaks.com</a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-text text-sm">Hours</p>
+                      <p className="text-text/65 text-sm">Mon&ndash;Fri: 9am&ndash;5pm<br />Sat&ndash;Sun: 10am&ndash;4pm</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Map Placeholder */}
+              <div className="bg-surface rounded-md border border-text/10 h-64 flex items-center justify-center">
+                <div className="text-center">
+                  <MapPin className="h-10 w-10 text-primary/20 mx-auto mb-2" aria-hidden="true" />
+                  <p className="text-sm text-muted">Interactive map</p>
+                  <p className="text-xs text-muted">4250 Parkside Drive, Oakville, CA</p>
+                </div>
+              </div>
+
+              {/* Schedule Tour Link */}
+              <div className="bg-secondary-light rounded-md p-6 border border-secondary/10">
+                <h3 className="font-heading text-lg font-bold text-text mb-2">Prefer to Schedule a Tour?</h3>
+                <p className="text-sm text-text/70 mb-4">
+                  Visit our dedicated tour scheduling page for a more detailed form and information about what to expect.
                 </p>
+                <a
+                  href="/schedule-tour"
+                  className="inline-flex items-center gap-2 bg-secondary text-white font-semibold px-5 py-2.5 rounded-md text-sm hover:bg-secondary-dark transition-colors"
+                >
+                  Schedule a Tour
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
-
-              <div className="space-y-5">
-                {[
-                  { icon: Phone, label: "Call Us", value: "(800) 555-0123", href: "tel:+18005550123" },
-                  { icon: Mail, label: "Email", value: "hello@goldengrove.com", href: "mailto:hello@goldengrove.com" },
-                  { icon: MapPin, label: "Main Office", value: "123 Serenity Lane\nMeadowbrook, CA 90210" },
-                  { icon: Clock, label: "Tour Hours", value: "Mon\u2013Sun: 9:00 AM \u2013 5:00 PM" },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-start gap-4 group">
-                    <div className="h-10 w-10 rounded-xl bg-primary/8 flex items-center justify-center text-primary shrink-0 mt-0.5 group-hover:bg-primary group-hover:text-background transition-colors duration-200">
-                      <item.icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-primary tracking-wide uppercase mb-1">{item.label}</p>
-                      {item.href ? (
-                        <a href={item.href} className="text-text hover:text-primary transition-colors font-body whitespace-pre-line">
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-text font-body whitespace-pre-line">{item.value}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </MotionWrapper>
-
-            {/* Contact form */}
-            <MotionWrapper entrance="slide-right" className="lg:col-span-3">
-              <div className="bg-surface rounded-3xl p-8 sm:p-10 border border-text/5">
-                <h3 className="font-heading text-2xl font-bold text-text mb-2">Request a Tour</h3>
-                <p className="text-sm text-text/65 mb-8 font-body">Fill out the form and we'll reach out within 24 hours.</p>
-
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
-                      <Send className="h-8 w-8" aria-hidden="true" />
-                    </div>
-                    <h4 className="font-heading text-2xl font-bold text-text mb-2">Thank You!</h4>
-                    <p className="text-text/70 font-body">We'll contact you within 24 hours to schedule your tour.</p>
-                  </div>
-                ) : (
-                  <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label htmlFor="firstName" className="block text-sm font-medium text-text mb-1.5">First Name</label>
-                        <input id="firstName" name="firstName" type="text" required autoComplete="given-name" className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text placeholder:text-text/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body" placeholder="Jane\u2026" />
-                      </div>
-                      <div>
-                        <label htmlFor="lastName" className="block text-sm font-medium text-text mb-1.5">Last Name</label>
-                        <input id="lastName" name="lastName" type="text" required autoComplete="family-name" className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text placeholder:text-text/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body" placeholder="Smith\u2026" />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-text mb-1.5">Email</label>
-                        <input id="email" name="email" type="email" required autoComplete="email" spellCheck={false} className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text placeholder:text-text/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body" placeholder="jane@example.com\u2026" />
-                      </div>
-                      <div>
-                        <label htmlFor="phone" className="block text-sm font-medium text-text mb-1.5">Phone</label>
-                        <input id="phone" name="phone" type="tel" autoComplete="tel" className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text placeholder:text-text/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body" placeholder="(555) 123-4567\u2026" />
-                      </div>
-                    </div>
-                    <div>
-                      <label htmlFor="careType" className="block text-sm font-medium text-text mb-1.5">Care Type of Interest</label>
-                      <select id="careType" name="careType" className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body" defaultValue="">
-                        <option value="" disabled>Select a care type\u2026</option>
-                        <option value="independent">Independent Living</option>
-                        <option value="assisted">Assisted Living</option>
-                        <option value="memory">Memory Care</option>
-                        <option value="unsure">Not sure yet</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-text mb-1.5">Message (Optional)</label>
-                      <textarea id="message" name="message" rows={4} className="w-full bg-background border border-text/10 rounded-xl px-4 py-3 text-text placeholder:text-text/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition font-body resize-none" placeholder="Tell us about your needs or questions\u2026" />
-                    </div>
-                    <button type="submit" className="w-full bg-primary text-background font-semibold py-4 rounded-xl text-lg shadow-lg shadow-primary/15 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 transition-[transform,box-shadow,color,opacity,gap] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
-                      Request My Tour
-                    </button>
-                    <p className="text-xs text-text/55 text-center">
-                      By submitting, you agree to our privacy policy. We'll never share your information.
-                    </p>
-                  </form>
-                )}
-              </div>
-            </MotionWrapper>
+            </div>
           </div>
         </div>
       </section>
+
+      <CrisisBand />
     </main>
   );
 }

@@ -1,0 +1,46 @@
+{
+  "colors": {
+    "primary": "#5F7A5E",
+    "secondary": "#B5654A",
+    "accent": "#C4882B",
+    "background": "#FAF6EF",
+    "surface": "#F7F2EB",
+    "text": "#2C2218",
+    "muted": "#7A6E62"
+  },
+  "typography": {
+    "headingFont": "Libre Baskerville",
+    "bodyFont": "Open Sans",
+    "monoFont": "JetBrains Mono",
+    "scale": "spacious"
+  },
+  "spacing": "relaxed",
+  "borderRadius": "md",
+  "shadows": "elevated",
+  "mood": "Compassionate, residential warmth — a senior living community that feels like home, where families trust, residents flourish, and every detail signals genuine care and dignity",
+  "motionStyle": "moderate",
+  "layoutStyle": "editorial-stack",
+  "designRules": [
+    "IDENTITY: Libre Baskerville headings at generous scale (4xl-6xl) convey warmth and trust. Botanical leaf vine pattern at 5-7% opacity as section texture. Cream backgrounds only (#FAF6EF), never pure white. Sage green header with white text",
+    "COLOR HIERARCHY: Sage green primary (#5F7A5E) for trust and nature; rust/terracotta secondary (#B5654A) for warmth and CTAs. Gold accent (#C4882B) for highlights, badges, and pricing. Use primary-light (#DDE8DC) for tinted backgrounds. Warm sand (#E8DCC8) for neutral surfaces. Shadows use rgba(74,50,40,0.06)",
+    "LAYOUT: Video hero with dual CTA buttons (Schedule a Tour + Explore Living Options). 3-column care cards with photo-forward design and leaf pattern bg. Stats grid with animated counters. Why section as image+text carousel. Pricing cards with featured highlight. Photo grid for lifestyle. Horizontal testimonial scroll",
+    "COMPONENTS: Cards use rounded-md (6px radius) with warm shadow and hover:-translate-y-0.5. Buttons have 14px 32px padding with 2px border. Section tags use uppercase tracking-wider in primary green. Footer on rich-brown (#4A3228) bg. Leaf vine dividers between major sections",
+    "CONVERSION: Sticky green header with sand-colored Schedule a Tour button. Video hero as emotional hook. Tour slide-in panel (not modal). Phone number always visible. Crisis band for urgent families. Resource download CTAs. Empathetic language throughout — 'community' not 'facility', 'loved one' not 'patient'"
+  ],
+  "designPatterns": {
+    "card": "<div className=\"bg-white rounded-md p-8 border border-text/5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300\" style=\"box-shadow: 0 1px 4px rgba(74,50,40,0.06)\">",
+    "button": "<a className=\"bg-primary text-white font-semibold px-8 py-3.5 rounded-md text-base shadow-md hover:opacity-90 hover:-translate-y-0.5 transition-all\">",
+    "buttonSecondary": "<a className=\"bg-secondary text-white font-semibold px-8 py-3.5 rounded-md text-base shadow-md hover:opacity-90 hover:-translate-y-0.5 transition-all\">",
+    "heading": "<h2 className=\"font-heading text-4xl sm:text-5xl font-bold text-text tracking-tight text-center\" style=\"text-wrap: balance\">",
+    "subheading": "<p className=\"text-lg text-muted leading-relaxed max-w-2xl mx-auto text-center font-body\">",
+    "badge": "<span className=\"inline-flex items-center gap-2 bg-primary/10 border border-primary/15 rounded-full px-4 py-1.5 text-sm font-semibold text-primary uppercase tracking-wider\">",
+    "input": "<input className=\"w-full bg-white border border-text/15 rounded-md px-4 py-3 text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition font-body\" />",
+    "sectionBg": "bg-background",
+    "sectionAltBg": "bg-surface",
+    "sectionDarkBg": "bg-[#4A3228] text-white",
+    "navStyle": "sticky top-0 z-50 bg-primary text-white shadow-md",
+    "footerStyle": "bg-[#4A3228] text-white",
+    "iconBox": "<div className=\"h-14 w-14 rounded-lg bg-primary/10 flex items-center justify-center text-primary\">",
+    "divider": "<div className=\"flex items-center justify-center gap-3 py-4\" aria-hidden=\"true\"><div className=\"h-px w-16 bg-gradient-to-r from-transparent to-primary/30\"></div><div className=\"h-1.5 w-1.5 rounded-full bg-primary/40\"></div><div className=\"h-px w-16 bg-gradient-to-l from-transparent to-primary/30\"></div></div>"
+  }
+}

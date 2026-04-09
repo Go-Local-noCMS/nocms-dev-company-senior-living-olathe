@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Golden Grove Senior Living",
-  description: "For over 25 years, Golden Grove has been guided by a simple belief: every person deserves to age with dignity, purpose, and joy.",
+  title: "About Us | Golden Oaks Senior Living",
+  description: "Learn about Golden Oaks' mission, history, and the compassionate team that makes our community feel like home.",
   openGraph: {
     title: "About Us",
-    description: "For over 25 years, Golden Grove has been guided by a simple belief: every person deserves to age with dignity, purpose, and joy.",
+    description: "Learn about Golden Oaks' mission, history, and the compassionate team that makes our community feel like home.",
   },
 };
 

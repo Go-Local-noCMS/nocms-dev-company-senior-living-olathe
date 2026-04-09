@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Assisted Living | Golden Grove Senior Living",
-  description: "Personalized support with daily activities in a warm, home-like environment. 24/7 care team, medication management, and life enrichment programs.",
+  title: "Assisted Living | Golden Oaks Senior Living",
+  description: "Compassionate daily support, medication management, and personalized care in a warm, home-like environment at Golden Oaks.",
   openGraph: {
     title: "Assisted Living",
-    description: "Personalized support with daily activities in a warm, home-like environment. 24/7 care team, medication management, and life enrichment programs.",
+    description: "Compassionate daily support, medication management, and personalized care in a warm, home-like environment at Golden Oaks.",
   },
 };
 
